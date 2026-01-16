@@ -1,0 +1,46 @@
+﻿@model INVENTORY.Models.Product
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-danger text-white text-center py-3 rounded-top-4">
+            <h3 class="mb-0"><i class="bi bi-trash3"></i> Delete </h3>
+        </div>
+
+        <div class="card-body p-4">
+            <h5 class="text-center text-danger fw-bold mb-4">
+                <i class="bi bi-exclamation-triangle-fill"></i> Are you sure you want to delete this product?
+            </h5>
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-4 fw-bold text-secondary">Product Name</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(m => m.ProductName)</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Buying Price</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(m => m.BuyingPrice)</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Selling Price</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(m => m.SellingPrice)</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Product Type</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(m => m.ProductType.TypeName)</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Photo</dt>
+                <dd class="col-sm-8">
+                    <img src="~/Images/@Model.Picture" width="120" class="rounded shadow-sm border" />
+                </dd>
+            </dl>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="d-flex justify-content-center mt-4 gap-3">
+                    <button type="submit" class="btn btn-danger px-4 fw-bold">
+                        <i class="bi bi-trash"></i> Confirm Delete
+                    </button>
+                    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4 fw-bold" })
+                </div>
+            }
+        </div>
+    </div>
+</div>

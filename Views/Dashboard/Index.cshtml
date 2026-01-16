@@ -1,0 +1,353 @@
+﻿@model INVENTORY.Models.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+
+@*ইউজার Add/Sale করলে reloadSummary() কল হয়ে এই অংশ রিফ্রেশ হয়*@
+<div id="summaryContainer">
+    @Html.Partial("_DashboardSummary", Model)
+</div>
+
+<br />
+
+<!-- ================= MAIN 2-COLUMN LAYOUT ================= -->
+<div class="row d-flex align-items-stretch">
+    <!-- HEIGHT FIX ADDED -->
+    <!-- LEFT SIDE (Low Stock + Latest Sales merged box) -->
+    <div class="col-md-8">
+        <div class="card shadow-lg mb-4 h-100">
+            <!-- HEIGHT FIX ADDED -->
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-exclamation-circle"></i> Low Stock & Latest Sales
+                </h4>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+                    <!-- Low Stock Left (30%) -->
+                    <div class="col-md-5 border-end">
+                        <h5 class="text-danger fw-bold">Low Stock (≤ 5)</h5>
+                        <table class="table table-bordered table-sm">
+                            <thead class="table-danger">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var p in Model.LowStockProducts)
+                                {
+                                    var st = p.Stocks.FirstOrDefault();
+                                    var cur = st != null ? (st.CurrentStock ?? (st.TotalIn - st.TotalOut)) : p.Quantity;
+
+                                    <tr>
+                                        <td>@p.ProductName</td>
+                                        <td class="fw-bold text-danger">@cur</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success addStockBtn"
+                                                    data-id="@p.ProductId"
+                                                    data-name="@p.ProductName">
+                                                Add
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Latest Sales Right (70%) -->
+                    <div class="col-md-7">
+                        <h5 class="fw-bold text-primary">Latest 5 Sales</h5>
+                        <table class="table table-striped table-sm">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var s in Model.LatestSales)
+                                {
+                                    <tr>
+                                        <td>@(s.Product != null ? s.Product.ProductName : "-")</td>
+                                        <td>@s.SaleQuantity</td>
+                                        <td>@String.Format("{0:N2}", s.SaleQuantity * s.SellingPrice)</td>
+                                        <td>@s.SaleDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE Latest Products -->
+    <div class="col-md-4">
+        <div class="card shadow-lg h-100">
+            <!-- HEIGHT FIX ADDED -->
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-box-seam"></i> Latest 5 Products</h4>
+            </div>
+
+            <div class="card-body p-2">
+                <table class="table table-striped table-sm">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Img</th>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var p in Model.LatestProducts)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!String.IsNullOrEmpty(p.Picture))
+                                    {
+                                        <img src="~/Images/@p.Picture" width="50" class="rounded" />
+                                    }
+                                    else
+                                    { <span>-</span>}
+                                </td>
+
+                                <td>@p.ProductName</td>
+
+                                <td>@(p.ProductType != null ? p.ProductType.TypeName : "-")</td>
+
+                                <td>
+                                    <button class="btn btn-sm btn-warning quickEditBtn"
+                                            data-id="@p.ProductId"
+                                            data-name="@p.ProductName"
+                                            data-buy="@p.BuyingPrice"
+                                            data-sell="@p.SellingPrice">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-sm btn-primary quickSaleBtn"
+                                            data-id="@p.ProductId"
+                                            data-name="@p.ProductName">
+                                        Sale
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- =================== ALL MODALS ========================== -->
+<!-- ========================================================= -->
+<!-- Add Stock Modal -->
+<div id="addStockModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="addStockForm">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Add Stock: <span id="asProductName"></span></h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="asProductId" />
+                    <label>Quantity</label>
+                    <input type="number" id="asQty" class="form-control" min="1" value="1" />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Sale Modal -->
+<div id="quickSaleModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="quickSaleForm">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Quick Sale: <span id="qsProductName"></span></h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="qsProductId" />
+                    <label>Quantity</label>
+                    <input type="number" id="qsQty" class="form-control" min="1" value="1" />
+                    <div id="qsError" class="text-danger mt-2" style="display:none;"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Sell</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Edit Modal -->
+<div id="quickEditModal" class="modal fade" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="quickEditForm">
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title">Quick Edit: <span id="qeProductNameTitle"></span></h5>
+                    <button type="button" class="btn-close" data-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="qeProductId" />
+                    <label>Name</label>
+                    <input type="text" id="qeName" class="form-control" />
+
+                    <label>Buying Price</label>
+                    <input type="number" id="qeBuy" class="form-control" step="0.01" />
+
+                    <label>Selling Price</label>
+                    <input type="number" id="qeSell" class="form-control" step="0.01" />
+
+                    <div id="qeMsg" class="text-success mt-2" style="display:none;"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-warning">Update</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- =================== SCRIPTS =================== -->
+@section scripts {
+    <script>
+
+// ---------------- Add Stock ----------------
+$(".addStockBtn").click(function () {
+    $("#asProductId").val($(this).data("id"));
+    $("#asProductName").text($(this).data("name"));
+    $("#asQty").val(1);
+    $("#addStockModal").modal("show");
+});
+
+$("#addStockForm").submit(function (e) {
+    e.preventDefault();
+    $.post('@Url.Action("AddStock","Dashboard")',
+        {
+            productId: $("#asProductId").val(),
+            qty: $("#asQty").val()
+        })
+        .done(function (res) {
+            if (res.ok) {
+                $("#addStockModal").modal("hide");
+                reloadSummary();
+                location.reload();
+            }
+            else alert(res.message);
+        });
+});
+
+
+// ---------------- Quick Sale ----------------
+$(".quickSaleBtn").click(function () {
+    $("#qsProductId").val($(this).data("id"));
+    $("#qsProductName").text($(this).data("name"));
+    $("#qsQty").val(1);
+    $("#qsError").hide();
+    $("#quickSaleModal").modal("show");
+});
+
+$("#quickSaleForm").submit(function (e) {
+    e.preventDefault();
+    $.post('@Url.Action("QuickSale","Dashboard")',
+        {
+            productId: $("#qsProductId").val(),
+            qty: $("#qsQty").val()
+        })
+        .done(function (res) {
+            if (res.ok) {
+                $("#quickSaleModal").modal("hide");
+                reloadSummary();
+                location.reload();
+            }
+            else {
+                $("#qsError").text(res.message).show();
+            }
+        });
+});
+
+
+// ---------------- Quick Edit ----------------
+$(".quickEditBtn").click(function () {
+    $("#qeProductId").val($(this).data("id"));
+    $("#qeName").val($(this).data("name"));
+    $("#qeBuy").val($(this).data("buy"));
+    $("#qeSell").val($(this).data("sell"));
+    $("#qeProductNameTitle").text($(this).data("name"));
+    $("#qeMsg").hide();
+    $("#quickEditModal").modal("show");
+});
+
+$("#quickEditForm").submit(function (e) {
+    e.preventDefault();
+    $.post('@Url.Action("QuickEditProduct","Dashboard")',
+        {
+            productId: $("#qeProductId").val(),
+            name: $("#qeName").val(),
+            buyingPrice: $("#qeBuy").val(),
+            sellingPrice: $("#qeSell").val()
+        })
+        .done(function (res) {
+            if (res.ok) {
+                $("#qeMsg").text(res.message).show();
+                setTimeout(function () {
+                    $("#quickEditModal").modal("hide");
+                    reloadSummary();
+                    location.reload();
+                }, 700);
+            }
+            else alert(res.message);
+        });
+});
+
+
+// ------- REFRESH SUMMARY -------
+function reloadSummary() {
+    $.get('@Url.Action("SummaryPartial","Dashboard")',
+        function (html) {
+            $("#summaryContainer").html(html);
+        });
+}
+
+    </script>
+}
+

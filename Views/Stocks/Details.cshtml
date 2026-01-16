@@ -1,0 +1,58 @@
+﻿@model INVENTORY.Models.Stock
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Stock</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TotalIn)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TotalIn)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TotalOut)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TotalOut)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CurrentStock)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CurrentStock)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LastUpdated)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LastUpdated)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Product.ProductName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Product.ProductName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.StockId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

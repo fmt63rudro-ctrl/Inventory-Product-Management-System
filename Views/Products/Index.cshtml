@@ -1,0 +1,82 @@
+﻿@model IEnumerable<INVENTORY.Models.Product>
+
+@{
+    ViewBag.Title = "Product List";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+            <h3 class="mb-0">
+                <i class="bi bi-box-seam"></i> Product List
+            </h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-end mb-3">
+                @Html.ActionLink("Add New Product", "Create", null,
+                    new { @class = "btn btn-success fw-bold px-3" })
+            </div>
+
+            <table class="table table-bordered table-hover align-middle shadow-sm rounded">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Buying Price</th>
+                        <th>Selling Price</th>
+                        <th>Qty</th>
+                        <th style="width:230px">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <img src="~/Images/@item.Picture"
+                                     width="60" height="60"
+                                     class="rounded shadow-sm border" />
+                            </td>
+
+                            <td class="fw-bold">@item.ProductName</td>
+
+                            <td>
+                                <span class="badge bg-info text-dark px-3 py-2 rounded-pill shadow-sm">
+                                    @item.ProductType.TypeName
+                                </span>
+                            </td>
+
+                            <td class="text-success fw-bold">
+                                ৳ @item.BuyingPrice
+                            </td>
+
+                            <td class="text-primary fw-bold">
+                                ৳ @item.SellingPrice
+                            </td>
+
+                            <td class="fw-bold">@item.Quantity</td>
+
+                            <td class="text-center">
+                                @Html.ActionLink("Edit", "Edit", new { id = item.ProductId },
+                                    new { @class = "btn btn-warning btn-sm fw-bold me-2" })
+
+                                @Html.ActionLink("Details", "Details", new { id = item.ProductId },
+                                    new { @class = "btn btn-info btn-sm fw-bold me-2 text-white" })
+
+                                @Html.ActionLink("Delete", "Delete", new { id = item.ProductId },
+                                    new { @class = "btn btn-danger btn-sm fw-bold" })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>

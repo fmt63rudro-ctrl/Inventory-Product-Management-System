@@ -1,0 +1,98 @@
+﻿@model INVENTORY.Models.Product
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-warning text-dark text-center py-3 rounded-top-4">
+            <h3 class="mb-0"><i class="bi bi-pencil-square"></i> Edit </h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.ProductId)
+
+                <!-- ======= Main Info Container ======= -->
+                <div class="p-3 mb-4 border rounded-3 shadow-sm bg-light">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-box"></i> Main Information</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Product Name</label>
+                            @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control rounded-3 shadow-sm" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Product Type</label>
+                            @Html.DropDownList("ProductTypeId", null, new { @class = "form-control rounded-3 shadow-sm" })
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ======= Price Container ======= -->
+                <div class="p-3 mb-4 border rounded-3 shadow-sm bg-light">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-cash-coin"></i> Pricing Details</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Buying Price</label>
+                            @Html.TextBoxFor(m => m.BuyingPrice, new { @class = "form-control rounded-3 shadow-sm" })
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Selling Price</label>
+                            @Html.TextBoxFor(m => m.SellingPrice, new { @class = "form-control rounded-3 shadow-sm" })
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ======= Stock Container ======= -->
+                <div class="p-3 mb-4 border rounded-3 shadow-sm bg-light">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-stack"></i> Stock Information</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Quantity</label>
+                            @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control rounded-3 shadow-sm" })
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ======= Image Container ======= -->
+                <div class="p-3 mb-4 border rounded-3 shadow-sm bg-light">
+                    <h5 class="fw-bold mb-3 text-primary"><i class="bi bi-image"></i> Product Image</h5>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Change Photo</label>
+                            <input type="file" name="ImageFile" class="form-control rounded-3 shadow-sm" />
+
+                            <div class="mt-2">
+                                <img src="~/Images/@Model.Picture" width="120" class="rounded shadow-sm border" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ======= Buttons ======= -->
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-warning px-5 py-2 fw-bold rounded-pill shadow">
+                        <i class="bi bi-save"></i> Update
+                    </button>
+
+                    @Html.ActionLink("Back", "Index", null,
+                        new { @class = "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow ms-2" })
+
+                    @*<button type="button" class="btn btn-primary px-4 py-2 fw-bold rounded-pill shadow ms-2">
+                        <i class="bi bi-plus-circle"></i> Add More
+                    </button>*@
+                </div>
+            }
+        </div>
+    </div>
+</div>

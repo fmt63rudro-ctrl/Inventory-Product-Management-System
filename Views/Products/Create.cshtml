@@ -1,0 +1,96 @@
+﻿@model INVENTORY.Models.Product
+@{
+    ViewBag.Title = "Create Product";
+}
+
+<h2 class="mb-3">Add New Product</h2>
+
+@using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+<div class="card p-4 shadow-sm">
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Product Name</label>
+            @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control shadow-sm", placeholder = "Enter Product Name" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Product Type</label>
+            @Html.DropDownList("ProductTypeId",
+                   ViewBag.ProductTypeId as SelectList,
+                   "-- Select Type --",
+                   new { @class = "form-control rounded-3 shadow-sm" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Buying Price</label>
+            @Html.TextBoxFor(m => m.BuyingPrice, new { @class = "form-control shadow-sm", type = "number", placeholder = "Enter Buying Price" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Selling Price</label>
+            @Html.TextBoxFor(m => m.SellingPrice, new { @class = "form-control shadow-sm", type = "number", placeholder = "Enter Selling Price" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Quantity</label>
+            @Html.TextBoxFor(m => m.Quantity, new { @class = "form-control shadow-sm", type = "number", placeholder = "Enter Quantity" })
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="fw-bold">Product Image</label>
+            <input type="file" name="ImageFile" class="form-control shadow-sm" />
+        </div>
+    </div>
+
+    <!--<hr />-->
+    <!-- ADD MORE SECTION -->
+    <!--<h4 class="mb-3">Add More Product Type & Quantity</h4>
+
+    <div id="addMoreContainer"></div>
+
+    <button id="btnAddMore" type="button" class="btn btn-success mb-3">
+        + Add More
+    </button>
+
+    <hr />-->
+
+    <button type="submit" class="btn btn-primary w-25 fw-bold text-center mb-2">Save Product</button>
+    <div>
+        @Html.ActionLink("Go To Back", "Index", null,
+        new { @class = "btn w-25 fw-bold btn-secondary" })
+    </div>
+
+   
+</div>
+    @*<div>
+        @Html.ActionLink("Back", "Index", null,
+    new { @class = "btn btn-primary w-100 fw-bold" })
+    </div>*@
+
+}
+
+@section Scripts{
+    <script>
+        $(document).ready(function () {
+
+            $("#btnAddMore").click(function () {
+                $.ajax({
+                    url: '/Products/ProductType',
+                    type: 'GET',
+                    success: function (res) {
+                        $("#addMoreContainer").append(res);
+                    }
+                });
+            });
+
+            // REMOVE ROW
+            $(document).on("click", ".remove", function () {
+                $(this).closest(".row").remove();
+            });
+        });
+    </script>
+}

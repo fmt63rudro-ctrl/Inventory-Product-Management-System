@@ -1,0 +1,16 @@
+﻿
+@model INVENTORY.Models.DashboardViewModel
+<div class="row">
+    <div class="col-md-3">
+        <div class="panel panel-primary"><div class="panel-heading">Total Products</div><div class="panel-body"><h3>@Model.TotalProducts</h3></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-success"><div class="panel-heading">Total Stock</div><div class="panel-body"><h3>@Model.TotalStock</h3></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-warning"><div class="panel-heading">Total Sale Amount BDT</div><div class="panel-body"><h3>@String.Format("{0:N2}", Model.TotalSaleAmount)</h3></div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="panel panel-danger"><div class="panel-heading">Today Sale BDT</div><div class="panel-body"><h3>@String.Format("{0:N2}", Model.TodaySaleAmount)</h3></div></div>
+    </div>
+</div>

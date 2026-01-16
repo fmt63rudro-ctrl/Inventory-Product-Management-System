@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="11e655f869a54411ba4ab31693907c7a" Name="Diagram1">
+        <EntityTypeShape EntityType="InventoryModel.Product" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.ProductType" Width="1.5" PointX="0.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Sale" Width="1.5" PointX="5.25" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="InventoryModel.Stock" Width="1.5" PointX="5.25" PointY="6.125" IsExpanded="true" />
+        <AssociationConnector Association="InventoryModel.FK_Product_ProductType" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Sale_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Stock_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="InventoryModel.FK_Sale_ProductType" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="InventoryModel.User" Width="1.5" PointX="0.75" PointY="6.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

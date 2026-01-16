@@ -1,0 +1,54 @@
+﻿@*@model INVENTORY.Models.Product*@
+
+
+@model INVENTORY.Models.Product
+
+<div class="row mb-3 shadow-sm p-3 border rounded bg-light">
+
+    <div class="col-md-6">
+        <label class="fw-bold text-secondary">Product Type</label>
+        @Html.DropDownList("ProductTypeId",
+                           ViewBag.ProductTypeId as SelectList,
+                           "-- Select Type --",
+                           new { @class = "form-control rounded-3 shadow-sm" })
+    </div>
+
+    <div class="col-md-4">
+        <label class="fw-bold text-secondary">Quantity</label>
+        <input type="number" name="Qty" class="form-control rounded-3 shadow-sm" />
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+        <button type="button" class="btn btn-danger w-100 fw-bold remove">
+            <i class="bi bi-trash"></i>
+        </button>
+    </div>
+
+</div>
+
+
+@*@{
+        Layout = null;
+    }
+
+    <div class="row mb-3 shadow-sm p-3 border rounded bg-light" id="rc">
+
+        <div class="col-md-6">
+            <label class="fw-bold text-secondary">Product Type</label>
+            @Html.DropDownList("ProductTypeId",ViewBag.ProductTypeId as SelectList,
+                "-- Select Type --",
+                new { @class = "form-control rounded-3 shadow-sm" })
+        </div>
+
+        <div class="col-md-4">
+            <label class="fw-bold text-secondary">Quantity</label>
+            <input type="number" name="Qty" class="form-control rounded-3 shadow-sm" />
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button id="remove" class="btn btn-danger w-100 fw-bold">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+
+    </div>*@

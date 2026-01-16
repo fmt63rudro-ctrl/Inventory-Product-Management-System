@@ -1,0 +1,37 @@
+﻿@model INVENTORY.Models.Product
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-header bg-info text-white text-center py-3 rounded-top-4">
+            <h3 class="mb-0"><i class="bi bi-eye"></i>Details</h3>
+        </div>
+
+        <div class="card-body p-4">
+            <dl class="row">
+                <dt class="col-sm-4 fw-bold text-secondary">Product Name</dt>
+                <dd class="col-sm-8">@Model.ProductName</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Product Type</dt>
+                <dd class="col-sm-8">@Model.ProductType.TypeName</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Buying Price</dt>
+                <dd class="col-sm-8">@Model.BuyingPrice</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Selling Price</dt>
+                <dd class="col-sm-8">@Model.SellingPrice</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Quantity</dt>
+                <dd class="col-sm-8">@Model.Quantity</dd>
+
+                <dt class="col-sm-4 fw-bold text-secondary">Photo</dt>
+                <dd class="col-sm-8">
+                    <img src="~/Images/@Model.Picture" width="150" class="rounded shadow-sm border" />
+                </dd>
+            </dl>
+
+            <div class="text-center mt-3">
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-secondary px-4 py-2 fw-bold rounded-pill shadow" })
+            </div>
+        </div>
+    </div>
+</div>
